@@ -1,0 +1,7 @@
+./logica/Carrito.java
+./logica/Inventario.java
+./logica/Videojuego.java
+./interfaz/MenuTienda.java
+./interfaz/Lector.java
+./miTest/AppTest.java
+./miPrincipal/Principal.java
