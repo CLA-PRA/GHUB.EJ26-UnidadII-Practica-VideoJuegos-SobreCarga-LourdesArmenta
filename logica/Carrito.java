@@ -35,31 +35,33 @@ public class Carrito{
 
     /** Agrega por id; valida y reserva stock en el Inventario asociado. */
     public boolean agregar(String id, int cantidad) {
-        if (inventario == null) 
-            return false;
-        if (cantidad <= 0) 
-            return false;
-        if (!inventario.hayStock(id, cantidad)) 
-            return false;
-        if (!inventario.retirar(id, cantidad)) 
-            return false;
+        // TODO 1: validar precondiciones mínimas.
+        // - Si inventario es null, regresar false.
+        // - Si cantidad <= 0, regresar false.
+        // - Si no hay stock suficiente para ese id, regresar false.
 
-        int idx = indexOf(id);
-        if (idx >= 0) {
-            cantidades[idx] += cantidad;
-        } else {
-            if (tamanio >= ids.length) return false;
-            ids[tamanio] = id.trim();
-            cantidades[tamanio] = cantidad;
-            tamanio++;
-        }
-        return true;
+        // TODO 2: reservar stock en inventario antes de modificar el carrito.
+        // - Llamar a inventario.retirar(id, cantidad).
+        // - Si falla, regresar false.
+
+        // TODO 3: buscar si el id ya existe en el carrito.
+        // - Usar indexOf(id).
+
+        // TODO 4: actualizar carrito según el caso.
+        // - Si ya existe: sumar cantidad a la posición encontrada.
+        // - Si no existe: validar que haya espacio.
+        // - Si está lleno: regresar false.
+        // - Si hay espacio: guardar id.trim(), guardar cantidad e incrementar tamanio.
+
+        // TODO 5: regresar true cuando la operación termine correctamente.
+        return false;
     }
 
     /** Sobrecarga: agrega recibiendo un Videojuego (dependencia, no se almacena). */
     public boolean agregar(Videojuego juego, int cantidad) {
-        if (juego == null) return false;
-        return agregar(juego.getId(), cantidad);
+       if (juego == null) return false;
+        // TODO: delegar correctamente al método agregar(String id, int cantidad)
+        return false;
     }
 
     /** Elimina cantidad por id y devuelve stock al Inventario. */
@@ -116,15 +118,18 @@ public class Carrito{
 
     /** Sobrecarga por cupón (GAMER10=10%, GAMER20=20%). */
     public double totalConDescuento(String cupon) {
-        double pct = 0.0;
-        if (cupon != null) {
-            switch (cupon.trim().toUpperCase()) {
-                case "GAMER10": pct = 10.0; break;
-                case "GAMER20": pct = 20.0; break;
-                default: pct = 0.0;
-            }
-        }
-        return totalConDescuento(pct);
+        // TODO 1: definir una variable de porcentaje inicial en 0.0.
+
+        // TODO 2: validar si el cupón no es null.
+        // - Normalizar con trim() y toUpperCase().
+
+        // TODO 3: mapear cupón a porcentaje usando switch.
+        // - "GAMER10" -> 10.0
+        // - "GAMER20" -> 20.0
+        // - Cualquier otro -> 0.0
+
+        // TODO 4: delegar el cálculo al método totalConDescuento(double).
+        return totalConDescuento(0.0);
     }
 
     // ================== Métodos de acceso para UI ==================
